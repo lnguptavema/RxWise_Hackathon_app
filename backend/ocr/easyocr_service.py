@@ -26,7 +26,12 @@ class EasyOCRService:
             raise RuntimeError("easyocr is not installed")
         if self._reader is None:
             logger.info("Initializing EasyOCR reader for languages: %s", self.languages)
-            self._reader = easyocr.Reader(self.languages, gpu=False, verbose=False)
+            self._reader = easyocr.Reader(
+                self.languages,
+                gpu=False,
+                verbose=False,
+                model_storage_directory="/tmp/easyocr",
+                )
         return self._reader
 
     async def extract_text(self, file: UploadFile) -> dict:
